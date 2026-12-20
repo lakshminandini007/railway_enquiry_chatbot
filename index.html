@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Railway Enquiry Chatbot - train search, railway information and travel FAQs.">
+  <title>Railway Enquiry Chatbot</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#home"><span class="brand-icon">🚆</span><span>Rail<span class="brand-accent">Assist</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <nav id="navLinks">
+      <a href="#home">Home</a><a href="#search">Train Search</a><a href="#information">Information</a>
+      <a href="#faqs">FAQs</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">YOUR JOURNEY, MADE SIMPLE</span>
+        <h1>Travel smarter with<br><span>Railway Enquiry</span></h1>
+        <p>Find sample train information, learn railway travel rules and get quick answers from our enquiry chatbot.</p>
+        <div class="hero-actions"><a class="btn primary" href="#search">Search Trains</a><button class="btn outline" id="openChatHero">Ask the chatbot</button></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="track">🚆</div><div class="art-caption">Every journey begins with a question.</div></div>
+    </section>
+
+    <section class="section search-section" id="search">
+      <div class="section-heading"><span class="eyebrow">PLAN YOUR TRIP</span><h2>Train Search</h2><p>Enter your journey details to view example train services.</p></div>
+      <form class="search-card" id="trainForm">
+        <label>From station<input id="fromStation" list="stations" placeholder="e.g. Hyderabad" required></label>
+        <label>To station<input id="toStation" list="stations" placeholder="e.g. Bengaluru" required></label>
+        <label>Journey date<input id="journeyDate" type="date" required></label>
+        <datalist id="stations"><option value="Hyderabad"><option value="Bengaluru"><option value="Chennai"><option value="Vijayawada"><option value="Kurnool"><option value="New Delhi"><option value="Mumbai"><option value="Kolkata"></datalist>
+        <button class="btn primary search-btn" type="submit">Search Trains →</button>
+      </form>
+      <div id="trainResults" class="results" aria-live="polite"></div>
+      <p class="disclaimer">Demo project: displayed train services and timings are illustrative sample data, not live railway schedules.</p>
+    </section>
+
+    <section class="section info-section" id="information">
+      <div class="section-heading"><span class="eyebrow">TRAVEL WITH CONFIDENCE</span><h2>Railway Information</h2><p>Helpful basics for a smoother railway journey.</p></div>
+      <div class="info-grid">
+        <article class="info-card"><div class="card-icon">🎫</div><h3>Ticket Booking</h3><p>Use the official IRCTC website or app for authorised online ticket booking. Check passenger details before payment.</p></article>
+        <article class="info-card"><div class="card-icon">🧳</div><h3>Luggage Rules</h3><p>Carry permitted luggage only. Baggage limits and charges can vary by class and railway rules.</p></article>
+        <article class="info-card"><div class="card-icon">⏰</div><h3>Before Departure</h3><p>Reach the station early, check the platform display and listen for official announcements.</p></article>
+        <article class="info-card"><div class="card-icon">🪪</div><h3>Travel Documents</h3><p>Keep your valid ticket and an accepted identity document ready during your journey.</p></article>
+      </div>
+      <div class="location-card">
+        <div><span class="eyebrow">NEAR YOU</span><h3>Share your live location</h3><p>Allow location access to view your current coordinates. This demo does not identify nearby stations.</p><p id="locationOutput" class="location-output">Your location has not been requested.</p></div>
+        <button class="btn primary" id="locationBtn">📍 Get My Location</button>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faqs">
+      <div class="section-heading"><span class="eyebrow">QUICK ANSWERS</span><h2>Frequently Asked Questions</h2><p>Some common railway travel questions.</p></div>
+      <div class="faq-list">
+        <details><summary>How can I book a train ticket?</summary><p>Book through the official IRCTC website or app, or at an authorised railway reservation counter.</p></details>
+        <details><summary>How early should I reach the station?</summary><p>Plan to arrive with enough time to find your platform and complete any required checks. Allow extra time at busy stations.</p></details>
+        <details><summary>What should I carry while travelling?</summary><p>Carry your valid ticket, accepted identity proof, and essential belongings.</p></details>
+        <details><summary>Where can I check live train running status?</summary><p>Use official Indian Railways or authorised railway enquiry services for current running status.</p></details>
+        <details><summary>Can I change or cancel my ticket?</summary><p>Cancellation and modification rules depend on ticket type and railway policy. Check the official booking service for current rules.</p></details>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact"><div><span class="eyebrow">NEED MORE HELP?</span><h2>We're here to help you travel.</h2><p>Ask the chatbot a question or use official railway services for confirmed travel information.</p></div><button class="btn light" id="openChatContact">Open Chatbot</button></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#home">🚆 Rail<span class="brand-accent">Assist</span></a><p>Railway Enquiry Chatbot — educational demo project.</p><p>For verified bookings and live updates, use <a href="https://www.irctc.co.in/" target="_blank" rel="noopener">IRCTC official website</a>.</p><small>© <span id="year"></span> RailAssist. Sample information only.</small></footer>
+
+  <button class="chat-launcher" id="chatLauncher" aria-label="Open chatbot">💬</button>
+  <section class="chat-panel" id="chatPanel" aria-label="Railway enquiry chatbot" hidden>
+    <div class="chat-header"><div><strong>🚆 RailAssist Chatbot</strong><small>Ask a railway question</small></div><button id="closeChat" aria-label="Close chatbot">×</button></div>
+    <div class="chat-messages" id="chatMessages" aria-live="polite"><div class="message bot">Hello! 👋 Welcome to RailAssist. How can I help with your railway journey?</div></div>
+    <div class="quick-replies"><button data-question="How can I book a ticket?">Ticket booking</button><button data-question="What are luggage rules?">Luggage rules</button><button data-question="Where can I check train status?">Train status</button></div>
+    <form id="chatForm" class="chat-input"><input id="chatInput" placeholder="Type your question..." autocomplete="off" required><button type="submit" aria-label="Send message">➤</button></form>
+    <p class="chat-note">Automated demo replies; verify important details officially.</p>
+  </section>
+  <script src="script.js"></script>
+</body>
+</html>
